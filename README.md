@@ -13,7 +13,7 @@ Almost every pump.fun coin bleeds out, a few run hard, and the fees (95 + 30 bps
 Two entry modes share the five position slots:
 
 - **Mode A — early sniper.** A coin in its first 3 slots after creation, already up 20–200% from its create price, creator buy ≤ 2.5 SOL, at most 3 early buyers, nobody net-selling yet. Stake 0.02 SOL, one buy per coin, at most 3 such positions at once.
-- **Mode B — survivor momentum.** A coin still alive 50–500 slots after creation, still up 10–200% from create, ≥ 3 trades, ≥ 1 buyer, net flow ≥ +0.1 SOL over the last 50 slots. Stake 0.05 SOL, at most 2 such positions at once.
+- **Mode B — survivor momentum.** A coin still alive 50–500 slots after creation, still up 10–200% from create, ≥ 3 trades, 2–3 distinct buyers, real SOL in the curve (0.3–30 SOL), creator buy ≤ 2.5 SOL, net flow ≥ +0.1 SOL over the last 50 slots. Stake 0.05 SOL, at most 2 such positions at once.
 
 Exits (same shape, per-mode numbers): sell half at +10%, let the rest run to a second target (+30% mode A, +50% mode B), hard stop (−20% / −15%), trailing stop −5% from the peak once +10% is reached, breakeven guard after the first take-profit, stall exit (mode A: out after 50 slots if still below +5%), max hold 100 slots, immediate exit if the creator sells.
 
