@@ -59,7 +59,11 @@ const B_MIN_AGE = 50;
 const B_MAX_AGE = 500;
 const B_STAKE = 50_000_000n * LAMPORT; // 0.05 SOL
 const B_MIN_TRADES = 3;
-const B_MIN_BUYERS = 1;
+const B_MIN_BUYERS = 2;
+const B_MAX_BUYERS = 3;
+const B_MIN_REAL = 300_000_000n * LAMPORT; // 0.3 SOL in the curve
+const B_MAX_REAL = 30_000_000_000n * LAMPORT; // 30 SOL
+const B_MAX_DEV_BUY = 2_500_000_000n * LAMPORT; // 2.5 SOL
 const B_MIN_RUNUP_BPS = 11_000; // price already +10% over create
 const B_MAX_RUNUP_BPS = 30_000;
 const B_FLOW_WINDOW = 50; // slots
@@ -417,11 +421,15 @@ function createBot() {
         stake = A_STAKE;
       } else if (age >= B_MIN_AGE && age <= B_MAX_AGE) {
         if (openCountByMode(state, 'B') >= B_MAX_CONCURRENT) continue;
-        if (c.trades < B_MIN_TRADES || c.buyers.size < B_MIN_BUYERS) continue;
+        const rq = curve.real_quote_reserves;
+        if (rq < B_MIN_REAL || rq > B_MAX_REAL) continue;
+        if (c.devBuy > B_MAX_DEV_BUY) continue;
+        if (c.trades < B_MIN_TRADES || c.buyers.size < B_MIN_BUYERS || c.buyers.size > B_MAX_BUYERS) continue;
         if (c.devSold) {
           c.done = true;
           continue;
         }
+        if (c.bought > 0n && c.soldByOthers > c.bought) continue; // others already net sellers: skip
         const runup = runupBps(c, curve.virtual_quote_reserves, curve.virtual_token_reserves);
         if (runup < BigInt(B_MIN_RUNUP_BPS) || runup > BigInt(B_MAX_RUNUP_BPS)) continue;
         if (recentFlow(c, state.slot, B_FLOW_WINDOW) < B_MIN_FLOW) continue;
